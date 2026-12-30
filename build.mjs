@@ -6,7 +6,7 @@
 // - static/ is copied across as it is (styles, fonts, images).
 // Links are relative, so the site works at a domain's root and inside a folder alike.
 
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -69,8 +69,9 @@ ${body}
 `;
 }
 
-rmSync(out, { recursive: true, force: true });
+// Empty the folder without removing it, so a preview server that is serving it does not block the build.
 mkdirSync(out, { recursive: true });
+for (const name of readdirSync(out)) rmSync(join(out, name), { recursive: true, force: true });
 cpSync(join(here, 'static'), out, { recursive: true });
 
 for (const page of PAGES) {
