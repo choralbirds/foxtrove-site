@@ -14,7 +14,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, 'docs');
 
 /** The address the site is published at. Used for the share image and the canonical links, which must be absolute. */
-const SITE = 'https://foxtrove.app';
+const SITE = 'https://www.foxtrove.app';
 const EMAIL = 'support@foxtrove.app';
 
 const PAGES = [
